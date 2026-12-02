@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarPlant | Control & Monitoring</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8M5 9v12h14V9M9 21v-8h6v8"/></symbol>
+<symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m9 3 1-2h4l1 2 2 1 2-.2 2 3-1 2v3l1 2-2 3-2-.2-2 1-1 3h-4l-1-3-2-1-2 .2-2-3 1-2v-3l-1-2 2-3 2 .2z" transform="translate(0 1) scale(1 .95)"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 0v6h5M8 12h7M8 16h7"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10v.1"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="voltage" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 7 4 10 4-10"/></symbol>
+<symbol id="current" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 17 5-10 5 10m-8-4h6"/></symbol>
+<symbol id="battery" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 1h6v3m-3 5v8m-4-4h8"/></symbol>
+<symbol id="panel" viewBox="0 0 24 24"><path d="M3 3h18l2 13H1zM7 3 6 16m6-13v13m5-13 1 13M2 9h20M12 16v5m-5 0h10"/></symbol>
+<symbol id="thermo" viewBox="0 0 24 24"><path d="M9 14V4a3 3 0 0 1 6 0v10a5 5 0 1 1-6 0Zm3-7v10"/><circle cx="12" cy="18" r="1"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3c-12-1-18 6-15 13 7 4 16-3 15-13ZM3 22 16 8"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-13 5h2m4 0h2"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="M3 20h18M5 17v-4m5 4V9m5 8v-6m5 6V4M3 10l6-6 5 3 6-5"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-7 7-2 2a4 4 0 0 1-5-5l5-5a4 4 0 0 1 6 0m2 3a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2" transform="translate(1 1) scale(.92)"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M8 1v4m8-4v4M8 19v4m8-4v4M1 8h4m-4 8h4m14-8h4m-4 8h4"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-10 4a5 5 0 0 1 6 0m-3 4v.1"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 14 8-14 8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="inverter" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 8c2-5 6 5 8 0m-8 8h1m5 0h2"/></symbol>
+</svg>
+<aside class="sidebar">
+  <a href="#dashboard" class="brand"><svg class="ico brand-sun"><use href="#sun"/></svg><span><strong>SolarPlant</strong><small>Control & Monitoring</small></span></a>
+  <nav aria-label="Main navigation">
+    <button class="nav active" data-page="dashboard" aria-label="Dashboard" title="Dashboard"><svg class="ico"><use href="#home"/></svg>Dashboard</button>
+    <button class="nav" data-page="control" aria-label="Control" title="Control"><svg class="ico"><use href="#power"/></svg>Control</button>
+    <button class="nav" data-page="settings" aria-label="Settings" title="Settings"><svg class="ico"><use href="#settings"/></svg>Settings</button>
+    <button class="nav" data-page="logs" aria-label="Logs" title="Logs"><svg class="ico"><use href="#file"/></svg>Logs</button>
+    <button class="nav" data-page="about" aria-label="About" title="About"><svg class="ico"><use href="#info"/></svg>About</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="dot" id="sideDot"></span><div><span id="sideStatus">Demo mode</span><small id="sideDetail">Simulated data</small></div></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><span class="top-label">ENERGY MONITOR / <span id="pageLabel">DASHBOARD</span></span><div class="top-right"><span id="topStatus" class="connection-label"><svg class="ico"><use href="#wifi"/></svg><span>Demo mode</span></span><time id="clock"></time></div></header>
+<main>
+<section class="dashboard page" id="dashboard">
+<div class="main-column">
+  <section class="hero card"><div class="hero-content"><h1>Solar Power Plant</h1><p>Real-time monitoring and control</p><div class="hero-rule"></div><div class="plant-status"><div class="sun-circle" id="sunCircle"><svg class="ico"><use href="#sun"/></svg></div><div><small>Plant Status</small><h2 id="plantStatus">Running</h2><p id="plantDescription">Generating electricity</p></div></div></div><span id="sourceTag" class="source-tag">DEMO DATA</span></section>
+  <div class="metrics" id="metrics"></div>
+  <div class="middle-grid">
+    <section class="card graph-card"><div class="card-head"><h3><svg class="ico"><use href="#bolt"/></svg>Power Output</h3><div class="range" aria-label="Chart range"><button data-range="1" class="selected">Today</button><button data-range="7">7 Days</button><button data-range="30">30 Days</button></div></div><div class="chart-meta"><span id="chartUnit">Power (W)</span><span id="chartSummary"></span></div><div class="chart-wrap"><canvas id="powerChart" aria-label="Power output history" role="img"></canvas><div id="chartTooltip" class="chart-tooltip" hidden></div></div><div class="chart-footer"><span><i></i><span id="chartLegend">Measured power</span></span><span id="chartNote">Live updates</span></div></section>
+    <section class="card overview"><div class="card-head"><h3><svg class="ico"><use href="#panel"/></svg>System Overview</h3></div><div id="overviewRows"></div></section>
+  </div>
+  <div class="bottom-grid">
+    <section class="card environment"><div class="card-head"><h3><svg class="ico"><use href="#thermo"/></svg>Environment</h3></div><div class="split"><div><svg class="ico"><use href="#sun"/></svg><small>Panel Temperature</small><strong id="panelTemp">—</strong></div><div><svg class="ico"><use href="#sun"/></svg><small>Ambient Temperature</small><strong id="ambientTemp">—</strong></div></div></section>
+    <section class="card production"><div class="card-head"><h3><svg class="ico green"><use href="#leaf"/></svg>Energy Production</h3></div><div class="split"><div><svg class="ico green"><use href="#calendar"/></svg><small>Total (This Month)</small><strong id="monthEnergy">—</strong></div><div><svg class="ico green"><use href="#trend"/></svg><small>Total (All Time)</small><strong id="allEnergy">—</strong></div></div></section>
+  </div>
+</div>
+<div class="right-column">
+  <section class="card control-card"><div class="card-head"><h3><svg class="ico"><use href="#power"/></svg>Manual Control</h3></div><label>Plant Operation</label><div class="operation running" id="operation"><svg class="ico"><use href="#power"/></svg><span id="operationText">Running</span><span class="operation-light"></span></div><div class="button-pair"><button id="startBtn" class="outline"><svg class="ico"><use href="#play"/></svg>Start</button><button id="stopBtn" class="outline"><svg class="ico"><use href="#stop"/></svg>Stop</button></div><label for="inverterMode">Inverter Mode</label><select id="inverterMode"><option value="automatic">Automatic</option><option value="manual">Manual</option></select><p class="control-hint" id="controlHint">Demo controls affect simulated data only.</p></section>
+  <section class="card connection-card"><div class="card-head"><h3><svg class="ico"><use href="#link"/></svg>Connection</h3></div><div class="connection-row"><span><svg class="ico"><use href="#chip"/></svg>Arduino</span><span id="connectionState" class="muted"><i class="dot"></i>Disconnected</span></div><dl><div><dt>Port</dt><dd id="portName">—</dd></div><div><dt>Baud Rate</dt><dd id="baudDisplay">115200</dd></div><div><dt>Last reading</dt><dd id="lastReading">—</dd></div></dl><button id="connectBtn" class="outline full"><svg class="ico"><use href="#link"/></svg><span>Connect Arduino</span></button><p class="control-hint" id="connectionHint">USB serial • Chrome / Edge</p></section>
+  <section class="card recent-logs"><div class="card-head"><h3><svg class="ico"><use href="#file"/></svg>Recent Logs</h3><button class="text-button" data-go="logs">View All</button></div><div id="recentLogs" class="log-list"></div></section>
+</div>
+</section>
+<section class="page subpage" id="control" hidden><div class="page-heading"><div><h1>Control</h1><p>Enter measurements manually or manage the demo.</p></div><button class="outline" data-go="dashboard">Back to dashboard</button></div><div class="subgrid"><section class="card form-card"><h3>Manual measurements</h3><p>Voltage and current determine the output power. Other measurements are optional.</p><form id="manualForm"><div class="form-grid"><label>PV Voltage (V)<input name="voltage" type="number" min="0" step="any" required placeholder="6.0"></label><label>PV Current (A)<input name="current" type="number" min="0" step="any" required placeholder="0.35"></label><label>Battery voltage (V)<input name="battery" type="number" min="0" step="any" placeholder="Optional"></label><label>Load (W)<input name="load" type="number" min="0" step="any" placeholder="Optional"></label><label>Panel temperature (°C)<input name="panelTemp" type="number" step="any" placeholder="Optional"></label><label>Ambient temperature (°C)<input name="ambientTemp" type="number" step="any" placeholder="Optional"></label><label>Inverter temperature (°C)<input name="inverterTemp" type="number" step="any" placeholder="Optional"></label><label>Plant status<select name="running"><option value="true">Running</option><option value="false">Stopped</option></select></label></div><div class="preview-power">Calculated power <strong id="manualPower">— W</strong></div><button class="primary" type="submit">Apply measurement</button></form></section><section class="card form-card"><h3>Data sources</h3><p>Demo uses synthetic data. Manual and Arduino history are stored separately.</p><div class="source-options"><button class="outline" data-source="demo">Switch to demo</button><button class="outline" data-source="manual">Switch to manual</button><button class="outline" data-source="serial">View Arduino history</button><button class="outline" id="controlConnect">Connect Arduino</button></div><div class="info-block"><strong>How energy is calculated</strong><p>Power = voltage × current. Energy is estimated from consecutive readings over time. Gaps longer than 30 seconds are not counted.</p></div></section></div></section>
+<section class="page subpage" id="settings" hidden><div class="page-heading"><div><h1>Settings</h1><p>Connection and local history preferences.</p></div></div><div class="subgrid"><section class="card form-card"><h3>Serial connection</h3><label for="baudRate">Baud rate</label><select id="baudRate"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option selected>115200</option></select><p>Must match Serial.begin() in the Arduino sketch. Disconnect before changing it.</p><button class="outline" id="settingsConnect">Connect Arduino</button><p id="serialSupport"></p></section><section class="card form-card"><h3>Local data</h3><p>History is stored in this browser, separately for Demo, Manual and Arduino. Graph history retains up to 31 days. Energy totals are kept independently.</p><div class="source-options"><button class="outline" id="exportData">Export measurements (CSV)</button><button class="outline danger" id="clearData">Clear current source history</button></div></section></div></section>
+<section class="page subpage" id="logs" hidden><div class="page-heading"><div><h1>Activity Logs</h1><p id="logsSubtitle">Recent events for the selected data source.</p></div><button class="outline" id="exportLogs">Export logs (CSV)</button></div><section class="card form-card"><div class="logs-table"><table><thead><tr><th>Time</th><th>Level</th><th>Event</th></tr></thead><tbody id="allLogs"></tbody></table></div></section></section>
+<section class="page subpage" id="about" hidden><div class="page-heading"><div><h1>About SolarPlant</h1><p>Mini solar power plant monitoring system.</p></div></div><section class="card form-card about-card"><h3>Simple by design</h3><p>SolarPlant is built using HTML, CSS and vanilla JavaScript. The graph is drawn with Canvas; no external libraries or server are required for processing.</p><h3>Arduino data protocol</h3><p>Send one JSON object per line via USB Serial. Voltage is in volts, current in amperes, power and load in watts, temperatures in °C.</p><pre>{"voltage":5.8,"current":0.32,"running":true,"mode":"automatic","battery":3.9,"panelTemp":29.1}</pre><p>Only voltage and current are required. Optional fields are shown as unavailable when omitted. Commands: START, STOP, MODE:AUTOMATIC, MODE:MANUAL. Hardware status is shown only when confirmed in telemetry.</p><h3>Safety</h3><p>Designed for an isolated, low-voltage educational model. Do not connect the Arduino directly to a mains inverter, battery of unknown voltage or high-voltage solar installation.</p></section></section>
+</main><footer class="app-footer">SolarPlant <span>•</span> Mini solar monitoring system</footer>
+</div><div id="toast" role="status" aria-live="polite" hidden></div>
+</body></html>
